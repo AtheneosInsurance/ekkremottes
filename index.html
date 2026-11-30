@@ -824,7 +824,7 @@
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
     <input type="text" id="global-search" placeholder="Αναζήτηση εκκρεμότητας..." oninput="globalSearch(this.value)">
   </div>
-  <div style="font-size:10px;color:rgba(255,255,255,0.45);font-family:var(--font-mono);letter-spacing:0.03em;white-space:nowrap">v2026.11.23b</div>
+  <div style="font-size:10px;color:rgba(255,255,255,0.45);font-family:var(--font-mono);letter-spacing:0.03em;white-space:nowrap">v2026.11.30a</div>
   <div class="lang-toggle">
     <button class="active" onclick="setLang('el',this)">ΕΛ</button>
     <button onclick="setLang('en',this)">EN</button>
@@ -907,7 +907,7 @@
           <span>Settings</span>
         </div>
       </div>
-      <div style="font-size:10px;color:var(--text3);text-align:right;margin-top:6px;font-family:var(--font-mono);opacity:0.6">v2026.11.23b</div>
+      <div style="font-size:10px;color:var(--text3);text-align:right;margin-top:6px;font-family:var(--font-mono);opacity:0.6">v2026.11.30a</div>
     </div>
   </nav>
 
@@ -1021,8 +1021,9 @@
         <select class="filter-select" id="filter-responsible" onchange="applyFilters()">
           <option value="">Όλοι οι Υπεύθυνοι</option>
           <option value="Pericles Atheneos">Pericles Atheneos</option>
-          <option value="Elena">Elena Economou</option>
-          <option value="Fani">Fani Xaritopoulou</option>
+          <option value="Elena Economou">Elena Economou</option>
+          <option value="Fani Xaritopoulou">Fani Xaritopoulou</option>
+          <option value="Dimitris Atheneos">Dimitris Atheneos</option>
         </select>
         <button class="btn btn-ghost" onclick="clearFilters()">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
@@ -1185,6 +1186,7 @@
               <option value="Pericles Atheneos">Pericles Atheneos (p.atheneos)</option>
               <option value="Elena Economou">Elena Economou (e.economou)</option>
               <option value="Fani Xaritopoulou">Fani Xaritopoulou (f.xaritopoulou)</option>
+              <option value="Dimitris Atheneos">Dimitris Atheneos (dimitris.atheneos)</option>
             </datalist>
             <div id="user-suggestions" style="display:none;position:absolute;top:100%;left:0;right:0;background:var(--surface);border:1px solid var(--border2);border-radius:var(--radius);box-shadow:var(--shadow-md);z-index:100;max-height:200px;overflow-y:auto;"></div>
           </div>
@@ -2437,6 +2439,7 @@ const USERS = {
   'Pericles Atheneos': { id: 'b734bbe3-3797-4d0a-9564-2a5c177b6d38' },
   'Elena Economou':    { id: '1954e398-39a2-4ebe-b3e7-98f2716eee05' },
   'Fani Xaritopoulou':{ id: 'cc156f5f-df1c-41a6-b596-f8c5957c2e79' },
+  'Dimitris Atheneos': { id: '66d6074f-7648-4f22-9864-f7ba39fc3d95' },
 };
 
 // Map of possible stored values -> canonical display name
@@ -2465,6 +2468,14 @@ const USER_ALIASES = {
   'fani': 'Fani Xaritopoulou',
   'φανή': 'Fani Xaritopoulou',
   'φανη': 'Fani Xaritopoulou',
+  // Dimitris
+  'dimitris atheneos': 'Dimitris Atheneos',
+  'δημήτρης αθηναίος': 'Dimitris Atheneos',
+  'δημητρης αθηναιος': 'Dimitris Atheneos',
+  'dimitris.atheneos': 'Dimitris Atheneos',
+  'dimitris': 'Dimitris Atheneos',
+  'δημήτρης': 'Dimitris Atheneos',
+  'δημητρης': 'Dimitris Atheneos',
 };
 
 // Resolved UPNs cache (fetched from Azure AD)
